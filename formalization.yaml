@@ -1,0 +1,222 @@
+version: v0.4
+project:
+  name: Common late prime factors in short divisor windows
+  description: >-
+    Consider distinct prime assignments with a fixed number of labels in each
+    logarithmic block, subject to bounds on the block counts. We bound the
+    exceptional mass for pairs of divisors satisfying lower count conditions
+    whose logarithms differ by at most one but whose late factors differ.
+    The bound decays exponentially with the number of extra blocks kept, at
+    rate 0.79, and depends explicitly on a lower bound for late prime masses.
+    For root-count odds of an irreducible integer polynomial this gives a
+    simultaneous bound for the weighted divisor-window maxima for all choices
+    of label weights between zero and one.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  - math.PR
+  msc2020:
+  - 11N25
+  - 11N37
+sources:
+- title: Large prime factors of products of irreducible polynomial values
+  authors:
+  - Ranbaixin
+  type: preprint
+  relationship: formalizes
+  id: https://github.com/Ranbaixin/prime-factors-polynomial-products/blob/4df21b3a94838b5ba36297190a61d07338449be1/PAPER.md
+  location: Section 4, common late factors and inequality (15) for fixed block counts
+  note: The preprint credits OpenAI Codex with the argument and manuscript and Ranbaixin
+    with maintenance. The finite estimates here replace the Poisson step by a comparison
+    of one-coordinate sections of the distinctness event.
+- title: Erdős problem 976
+  type: web discussion
+  relationship: background
+  id: https://www.erdosproblems.com/976
+  note: The greatest-prime-factor question motivates the source preprint. The comparison
+    concerns a divisor localization result.
+status:
+  scope: Finite estimates for the exception to common late factors and weighted divisor
+    localization with explicit dependence on the lower bound for late alphabet mass.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: DivisorWindows.divisor_labels
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.log_product
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.delta_le
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.localized_of_shared
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.omissions_bound
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.prime_concentration
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.localization
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.prime_localization
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.distinct_localization
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.rho_le_degree
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.polynomial_localization
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: DivisorWindows.polynomial_delta
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6.3 Astra
+    framework: OpenAI Codex
+    tool_setup: OpenAI Codex developed the finite refinements and the direct proof for
+      distinct primes, wrote and checked the Lean proofs with Mathlib, and prepared the
+      documentation and independent challenge.
+  notes: Ranbaixin directs the project and maintains the work.
+fidelity:
+  divergences: The proof fixes the counts and permits different alphabets for different
+    labels. It replaces the Poisson model in the common-factor argument by direct resampling
+    and improves the geometric decay exponent for this step from 0.6 to 0.79. A lower
+    bound for the late root-odds sums remains explicit. The distribution of block counts,
+    transfer from the integers, moment bounds and the asymptotic theorem are outside the
+    formalization.
+review:
+  status: agent-reviewed
+  notes: Local compilation and axiom inspection cover twelve solution declarations.
+    The independent challenge contains twelve intentional comparison placeholders and
+    is never imported by the solution.
+alignment:
+  namespace: DivisorWindows
+  statements:
+  - source: README.md 2, divisors as label subsets
+    lean: DivisorWindows.divisor_labels
+    module: Solution
+    status: proved
+  - source: README.md 2, logarithm of a divisor
+    lean: DivisorWindows.log_product
+    module: Solution
+    status: proved
+  - source: README.md 2, passage to weighted suprema
+    lean: DivisorWindows.delta_le
+    module: Solution
+    status: proved
+  - source: Section 4 of the source preprint, translation after removing a common factor
+    lean: DivisorWindows.localized_of_shared
+    module: Solution
+    status: proved
+  - source: README.md 3, generating function for sparse omissions
+    lean: DivisorWindows.omissions_bound
+    module: Solution
+    status: proved
+  - source: README.md 3, short interval estimate by the Chebyshev function
+    lean: DivisorWindows.prime_concentration
+    module: Solution
+    status: proved
+  - source: README.md 3, finite independent model under a concentration bound
+    lean: DivisorWindows.localization
+    module: Solution
+    status: proved
+  - source: README.md 3, independent prime assignments
+    lean: DivisorWindows.prime_localization
+    module: Solution
+    status: proved
+  - source: README.md 3, weighted assignments with distinct primes
+    lean: DivisorWindows.distinct_localization
+    module: Solution
+    status: proved
+  - source: README.md 3, roots modulo a prime
+    lean: DivisorWindows.rho_le_degree
+    module: Solution
+    status: proved
+  - source: README.md 2, structural estimate for polynomial weights
+    lean: DivisorWindows.polynomial_localization
+    module: Solution
+    status: proved
+  - source: Section 4 of the source preprint, fixed counts in equations (12), (14) and (15)
+    lean: DivisorWindows.polynomial_delta
+    module: Solution
+    status: proved
+acknowledgements: The prime concentration estimate uses the Chebyshev theta bound in Mathlib.

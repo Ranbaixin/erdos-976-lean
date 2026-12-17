@@ -1,0 +1,23 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DivisorWindows.divisor_labels",
+    "DivisorWindows.log_product",
+    "DivisorWindows.delta_le",
+    "DivisorWindows.localized_of_shared",
+    "DivisorWindows.omissions_bound",
+    "DivisorWindows.prime_concentration",
+    "DivisorWindows.localization",
+    "DivisorWindows.prime_localization",
+    "DivisorWindows.distinct_localization",
+    "DivisorWindows.rho_le_degree",
+    "DivisorWindows.polynomial_localization",
+    "DivisorWindows.polynomial_delta"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
